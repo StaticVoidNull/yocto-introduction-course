@@ -1,0 +1,22 @@
+ubuntu@8aebd1498e39:/workspace/yocto-introduction-course/hello-shared$ file hello libmessage.so
+hello:         ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=78669a952591fceff2f22df00533cbf8b51eba86, for GNU/Linux 3.7.0, not stripped
+libmessage.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[sha1]=61f9b84b73cb148c0e9632ae8cf3f9250d15a2b7, not stripped
+
+ubuntu@8aebd1498e39:/workspace/yocto-introduction-course/hello-shared$ aarch64-linux-gnu-readelf -d hello | grep -E 'NEEDED|RUNPATH'
+ 0x0000000000000001 (NEEDED)             Shared library: [libmessage.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
+
+ubuntu@8aebd1498e39:/workspace/yocto-introduction-course/hello-shared$ aarch64-linux-gnu-readelf -Ws hello | grep print_message
+     6: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND print_message
+    73: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND print_message
+
+ubuntu@8aebd1498e39:/workspace/yocto-introduction-course/hello-shared$ aarch64-linux-gnu-readelf -Ws libmessage.so | grep print_message
+     8: 00000000000005f0    12 FUNC    GLOBAL DEFAULT   11 print_message
+    64: 00000000000005f0    12 FUNC    GLOBAL DEFAULT   11 print_message
+
+ubuntu@8aebd1498e39:/workspace/yocto-introduction-course/hello-shared$ aarch64-linux-gnu-readelf -d libmessage.so | grep NEEDED
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+
+ubuntu@8aebd1498e39:/workspace/yocto-introduction-course/hello-shared$ qemu-aarch64 -L /usr/aarch64-linux-gnu ./hello
+Hello from a shared library!
