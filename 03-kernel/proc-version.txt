@@ -1,0 +1,1 @@
+Linux version 6.18.70-v8-oleh+ (ubuntu@d2f69339426a) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Mon Dec 28 15:42:00 UTC 2026

@@ -1,0 +1,1 @@
+Linux (none) 6.18.70-v8-oleh+ #1 SMP PREEMPT Mon Dec 28 15:42:00 UTC 2026 aarch64 Linux
